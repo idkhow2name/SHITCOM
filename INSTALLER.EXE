@@ -1,0 +1,34 @@
+#!/bin/sh
+# setup the environment
+export RED='\033[0;31m'
+export GREEN='\033[0;32m'
+export NM='\033[0m'
+
+clear
+# do this to ensure that this program meet the slopify standard
+echo "MUSTHAVEBEENTHEWIND CAMERA SECURITY"
+echo "COPYRIGHT 1996-2026 BULLSHIT COMPANY, ALL RIGHT RESERVED"
+echo 
+
+# give user option (maybe not)
+echo "Welcome to the Slopify camera security installer!"
+PS3='Please enter your choice: '
+options=("Begin the installation" "Help" "Quit")
+select opt in "${options[@]}"
+do
+	case $opt in
+		"Begin the installation")
+		echo "To begin the installation, please enter your root password"
+		sudo bash ./bin/actual_installer.sh
+		printf "${GREEN}Installation complete!\n"
+		sleep 0.1
+		printf "${GREEN}Installation complete! ${RED}YES STILL FOLLOW INSTRUCTION ${NM}\n"
+		;;
+		"Help")
+		printf "option 2"
+		;;
+		"Quit")
+		printf "${RED}ERROR 0x00000073: ${NM}CANNOT FIND VALID INSTRUCTION\n" & kdialog --error 'lil bro you cannot escape ez like that lmao' --title 'SHITCOM' &> /dev/null
+		;;
+	esac
+done
